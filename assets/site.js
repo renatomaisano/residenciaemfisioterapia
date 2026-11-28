@@ -1,0 +1,57 @@
+(function () {
+  var hdr = document.querySelector('.hdr'), burger = document.querySelector('.burger');
+  if (burger) burger.addEventListener('click', function () {
+    var open = hdr.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  function onScroll() { hdr.classList.toggle('scrolled', window.scrollY > 8); }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // filtros do catálogo
+  var btns = document.querySelectorAll('.filters button'), blocks = document.querySelectorAll('[data-block]');
+  function apply(f) {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+    blocks.forEach(function (bl) { bl.hidden = !(f === 'all' || bl.getAttribute('data-block') === f); });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-f')); }); });
+  if (btns.length) {
+    var h = (location.hash || '').replace('#', '');
+    if (['combos', 'questoes', 'teoricos'].indexOf(h) > -1) apply(h);
+  }
+
+  // animação de entrada
+  var els = document.querySelectorAll('.card,.feat,.guide,.steps li,.shead,.cta-band,.proof,.about-txt');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (en) {
+      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
+  }
+  // contador
+  document.querySelectorAll('.count').forEach(function (c) {
+    var to = +c.getAttribute('data-to'), done = false;
+    function run() { if (done) return; done = true; var t0 = null;
+      function step(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / 1400), v = Math.round(to * (1 - Math.pow(1 - k, 3)));
+        c.textContent = v.toLocaleString('pt-BR'); if (k < 1) requestAnimationFrame(step); }
+      requestAnimationFrame(step); }
+    if ('IntersectionObserver' in window) { var o = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { run(); o.disconnect(); } }); o.observe(c); } 
+  });
+  // mapa pontilhado
+  var map = document.querySelector('.br-map');
+  if (map && map.createSVGPoint) {
+    var ns = 'http://www.w3.org/2000/svg', g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'dots'); map.appendChild(g);
+    var seed = 7; function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var pt = map.createSVGPoint();
+    map.querySelectorAll('path').forEach(function (p, idx) {
+      var b = p.getBBox(), n = Math.max(3, Math.min(24, Math.round(Math.sqrt(b.width * b.height) / 11))), placed = 0, tries = 0;
+      while (placed < n && tries < 200) {
+        tries++; pt.x = b.x + rnd() * b.width; pt.y = b.y + rnd() * b.height;
+        if (p.isPointInFill && !p.isPointInFill(pt)) continue;
+        var hot = placed === 0 && idx % 2 === 0;
+        if (hot) { var r = document.createElementNS(ns, 'circle'); r.setAttribute('cx', pt.x); r.setAttribute('cy', pt.y); r.setAttribute('r', 4.5); r.setAttribute('class', 'ring'); r.style.animationDelay = (rnd() * 2.4).toFixed(2) + 's'; g.appendChild(r); }
+        var c = document.createElementNS(ns, 'circle'); c.setAttribute('cx', pt.x); c.setAttribute('cy', pt.y); c.setAttribute("r", hot ? 4.5 : 2.8); if (hot) c.setAttribute('class', 'hot'); g.appendChild(c); placed++;
+      }
+    });
+  }
+  document.querySelectorAll('.yr').forEach(function (y) { y.textContent = new Date().getFullYear(); });
+})();
