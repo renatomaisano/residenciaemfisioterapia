@@ -510,3 +510,17 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
   .tilt.is-on{--s:1.04}
 }
 @media (hover:hover){.card:hover .card-cover .mock{transform:translateY(-4px) scale(1.05)}}
+/* v3.6 */
+.banner{padding:84px 0 76px}
+.banner .lead{max-width:640px}
+.notice-row{align-items:center;gap:18px;padding:22px 24px}
+.notice-ic{width:44px;height:44px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.notice-ic svg{margin:0}
+.notice-tx{flex:1;display:grid;gap:3px}
+.notice-tx b{font-size:15.5px}
+.notice-tx span{font-size:14.5px;color:#5A5040;text-wrap:pretty}
+.notice-row .btn{flex:none}
+@media (max-width:620px){.notice-row{flex-wrap:wrap}.notice-row .btn{width:100%}}
+.card-cover{height:260px}
+.card-cover .mock{max-height:232px}
+@media (max-width:900px){.banner{padding:52px 0 48px}}
