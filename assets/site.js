@@ -66,3 +66,34 @@
   }
   document.querySelectorAll('.yr').forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();
+/* Google Analytics com consentimento (LGPD) e eventos de clique */
+(function () {
+  var id = window.GA_ID; if (!id) return;
+  var KEY = 'rf_consent', loaded = false;
+  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+  function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  function load() {
+    if (loaded) return; loaded = true;
+    gtag('js', new Date()); gtag('config', id);
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; document.head.appendChild(s);
+  }
+  var bar = document.getElementById('cookie');
+  function show() { if (bar) bar.hidden = false; }
+  function hide() { if (bar) bar.hidden = true; }
+  var c = get();
+  if (c === 'granted') load(); else if (c !== 'denied') show();
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-consent]');
+    if (b) { var v = b.getAttribute('data-consent'); set(v); hide(); if (v === 'granted') load(); return; }
+    if (ev.target.closest('[data-cookie-reset]')) { try { localStorage.removeItem(KEY); } catch (e) {} show(); return; }
+    var a = ev.target.closest('a[href*="wa.me"]');
+    if (a && loaded) {
+      var prod = a.getAttribute('data-produto');
+      if (prod) gtag('event', 'clique_comprar', { material: prod, pagina: location.pathname });
+      else gtag('event', 'clique_whatsapp', { pagina: location.pathname });
+    }
+  });
+})();

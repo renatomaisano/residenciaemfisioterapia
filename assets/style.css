@@ -599,3 +599,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .card-actions{flex:1 1 auto;justify-content:flex-end}
 .link-more{white-space:nowrap}
 .strip-track{animation-duration:110s}
+/* v3.13 aviso de cookies e rodapé */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:760px;margin-inline:auto;display:flex;align-items:center;gap:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;box-shadow:0 20px 50px -20px rgba(11,31,58,.35)}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;font-size:14px;color:#3c4659;line-height:1.5}
+.cookie a{color:var(--navy);font-weight:600}
+.cookie-act{display:flex;gap:8px;flex:none}
+.btn-ghost-d{background:transparent;border:1px solid var(--line);color:var(--navy)}
+.btn-ghost-d:hover{background:var(--sand)}
+.link-btn{background:none;border:0;padding:0;font:inherit;color:var(--navy);font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ftr-links{display:flex;gap:22px;flex-wrap:wrap}
+@media (max-width:640px){.cookie{flex-direction:column;align-items:stretch;bottom:12px}.cookie-act{justify-content:flex-end}}
+.cookie{z-index:120}
