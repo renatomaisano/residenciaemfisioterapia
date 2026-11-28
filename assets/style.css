@@ -524,3 +524,15 @@ h1,h2,h3{font-weight:800;letter-spacing:-.025em}
 .card-cover{height:260px}
 .card-cover .mock{max-height:232px}
 @media (max-width:900px){.banner{padding:52px 0 48px}}
+/* v3.7 tipografia: quebras de linha equilibradas */
+h1,h2,h3,.eyebrow,.lead,.counter-lbl{text-wrap:balance}
+p,li,dd,.card-short,.notice-tx span,.ideal p{text-wrap:pretty}
+body{hyphens:manual;-webkit-hyphens:manual}
+.hero h1{max-width:12.5em}
+.hero .lead{max-width:34em}
+.shead h2{max-width:20em}
+.shead.center h2{margin-inline:auto}
+.card h3{min-height:0}
+.cta-band h2{max-width:22em}
+.pdp h1{max-width:14em}
+.feat h3{text-wrap:balance}
