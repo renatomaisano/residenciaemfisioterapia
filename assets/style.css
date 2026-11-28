@@ -536,3 +536,19 @@ body{hyphens:manual;-webkit-hyphens:manual}
 .cta-band h2{max-width:22em}
 .pdp h1{max-width:14em}
 .feat h3{text-wrap:balance}
+/* v3.8 ticker com ícones e fundadores */
+.ticker-set span{display:inline-flex;align-items:center;gap:8px;padding:9px 28px;color:#46516A}
+.ticker-set span b{color:var(--navy);font-weight:700}
+.ticker-set svg{width:15px;height:15px;color:var(--gold-2);flex:none}
+.founders{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1000px;margin-inline:auto}
+.founder{display:flex;gap:22px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px}
+.founder-av{flex:none;width:76px;height:76px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-3));color:var(--gold);display:grid;place-items:center;font-family:var(--serif);font-weight:800;font-size:24px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--line)}
+.founder-role{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-2)}
+.founder h3{font-size:22px;margin:4px 0 12px}
+.founder-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.founder-tags span{font-size:12.5px;font-weight:600;color:var(--navy);background:var(--sand);border-radius:999px;padding:5px 11px}
+.founder p{color:var(--muted);font-size:15px}
+.about-txt .eyebrow{margin-bottom:12px}
+@media (max-width:900px){.founders{grid-template-columns:1fr}.founder{flex-direction:column;padding:26px}}
+.ticker-set span{display:inline-block;white-space:nowrap}
+.ticker-set svg{display:inline-block;vertical-align:-3px;margin-right:8px}
