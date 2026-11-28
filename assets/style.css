@@ -579,3 +579,22 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ticker-set span.tk-t::after{display:none}
 @media (max-width:640px){.ticker{font-size:12.5px}.ticker-set span.tk{padding:8px 20px}.ticker-track{animation-duration:40s}}
 .hero h1{font-size:clamp(34px,4.3vw,54px);max-width:13.5em}
+/* v3.12 páginas de produto, FAQ e cta */
+.pdp-info .eyebrow{display:block;margin-bottom:6px}
+.specs-t{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-2);margin:26px 0 10px}
+.pdp-about{color:#3c4659;font-size:16.5px;line-height:1.7;margin:0 0 26px;max-width:62ch}
+.pdp-h3{font-size:18px;margin:26px 0 12px;color:var(--navy)}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14px;font-weight:600;color:var(--navy);background:var(--sand);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.ideal .eyebrow{display:block;margin-top:4px}
+.ideal .ticks{margin:8px 0 22px}
+.ideal p{margin-bottom:22px}
+.cta-band .eyebrow{display:block;margin-bottom:8px}
+.faq-group+.faq-group{margin-top:44px}
+.faq-g{font-size:22px;margin:0 0 16px}
+.more-link{margin-top:22px;text-align:center}
+.card-short{text-wrap:pretty}
+.pdp-detail>*,.pdp-grid>*{min-width:0}.notice-link{white-space:normal}
+.card-foot{flex-wrap:wrap;row-gap:14px}
+.card-actions{flex:1 1 auto;justify-content:flex-end}
+.link-more{white-space:nowrap}
