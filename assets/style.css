@@ -598,3 +598,4 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .card-foot{flex-wrap:wrap;row-gap:14px}
 .card-actions{flex:1 1 auto;justify-content:flex-end}
 .link-more{white-space:nowrap}
+.strip-track{animation-duration:110s}
