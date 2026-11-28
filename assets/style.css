@@ -552,3 +552,4 @@ body{hyphens:manual;-webkit-hyphens:manual}
 @media (max-width:900px){.founders{grid-template-columns:1fr}.founder{flex-direction:column;padding:26px}}
 .ticker-set span{display:inline-block;white-space:nowrap}
 .ticker-set svg{display:inline-block;vertical-align:-3px;margin-right:8px}
+img.founder-av{object-fit:cover;width:96px;height:96px;background:none}
