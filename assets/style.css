@@ -553,3 +553,11 @@ body{hyphens:manual;-webkit-hyphens:manual}
 .ticker-set span{display:inline-block;white-space:nowrap}
 .ticker-set svg{display:inline-block;vertical-align:-3px;margin-right:8px}
 img.founder-av{object-fit:cover;width:96px;height:96px;background:none}
+/* v3.9 fundadores enxutos */
+.founder{align-items:center}
+img.founder-av{width:112px;height:112px}
+.founder h3{margin:4px 0 10px}
+.founder-cv{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.founder-cv li{color:var(--muted);font-size:15px;line-height:1.45;padding-left:14px;position:relative}
+.founder-cv li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+@media (max-width:900px){.founder{align-items:flex-start}}
