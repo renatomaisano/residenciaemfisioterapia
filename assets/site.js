@@ -53,5 +53,16 @@
       }
     });
   }
+  // inclinação 3D suave nas imagens de destaque
+  if (window.matchMedia && matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
+    document.querySelectorAll('.hero-img, .pdp-art .mock').forEach(function (img) {
+      var box = img.parentElement; img.classList.add('tilt');
+      box.addEventListener('mousemove', function (ev) {
+        var r = box.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+        img.style.setProperty('--ry', (x * 8).toFixed(2) + 'deg'); img.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg'); img.classList.add('is-on');
+      });
+      box.addEventListener('mouseleave', function () { img.style.setProperty('--ry', '0deg'); img.style.setProperty('--rx', '0deg'); img.classList.remove('is-on'); });
+    });
+  }
   document.querySelectorAll('.yr').forEach(function (y) { y.textContent = new Date().getFullYear(); });
 })();
