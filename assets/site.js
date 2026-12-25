@@ -81,6 +81,8 @@
     var b = ev.target.closest('[data-consent]');
     if (b) { var v = b.getAttribute('data-consent'); set(v); hide(); if (v === 'granted') load(); return; }
     if (ev.target.closest('[data-cookie-reset]')) { try { localStorage.removeItem(KEY); } catch (e) {} show(); return; }
+    var e = ev.target.closest('[data-evento]');
+    if (e && loaded) gtag('event', 'clique_' + e.getAttribute('data-evento'), { pagina: location.pathname });
     var a = ev.target.closest('a[href*="wa.me"]');
     if (a && loaded) {
       var prod = a.getAttribute('data-produto');
