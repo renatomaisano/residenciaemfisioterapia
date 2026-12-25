@@ -19,14 +19,6 @@
     if (['combos', 'questoes', 'teoricos'].indexOf(h) > -1) apply(h);
   }
 
-  // animação de entrada
-  var els = document.querySelectorAll('.card,.feat,.guide,.steps li,.shead,.cta-band,.proof,.about-txt');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
-    }, { rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
-  }
   // contador
   document.querySelectorAll('.count').forEach(function (c) {
     var to = +c.getAttribute('data-to'), done = false;

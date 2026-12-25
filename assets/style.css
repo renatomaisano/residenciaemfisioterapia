@@ -611,3 +611,19 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ftr-links{display:flex;gap:22px;flex-wrap:wrap}
 @media (max-width:640px){.cookie{flex-direction:column;align-items:stretch;bottom:12px}.cookie-act{justify-content:flex-end}}
 .cookie{z-index:120}
+
+/* ===== Refinamentos (dez/2026): contraste, rótulos e ritmo ===== */
+:root{--gold-ink:#86671F}
+/* dourado legível sobre fundos claros (contraste AA); nos fundos escuros segue o dourado original */
+.eyebrow,.kicker,.specs-t,.founder-role,.appr small,.mq-lbl{color:var(--gold-ink)}
+.counter-lbl{color:var(--gold-ink)!important}
+.eyebrow.light{color:var(--gold)}
+.step-n,.counter .plus{color:var(--gold-2)}
+/* rótulos em caixa normal, sem caixa-alta espaçada */
+.kicker{text-transform:none;letter-spacing:0;font-size:13px;font-weight:700}
+.specs-t{text-transform:none;letter-spacing:0;font-size:15px}
+.specs dt{text-transform:none;letter-spacing:0;font-size:13px}
+.founder-role{text-transform:none;letter-spacing:0;font-size:13.5px}
+.ftr h4{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
+/* seções brancas seguidas não acumulam espaço vazio */
+.sec:not(.sec-alt) + .sec:not(.sec-alt):not(.cta-sec){padding-top:24px}
