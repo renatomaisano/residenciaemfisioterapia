@@ -13,7 +13,22 @@
     btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
     blocks.forEach(function (bl) { bl.hidden = !(f === 'all' || bl.getAttribute('data-block') === f); });
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-f')); }); });
+  var cnt = document.querySelector('.filter-count');
+  function count() {
+    if (!cnt) return; var n = 0;
+    blocks.forEach(function (bl) { if (!bl.hidden) n += bl.querySelectorAll('.card').length; });
+    cnt.textContent = n + (n === 1 ? ' material' : ' materiais');
+  }
+  var applyBase = apply;
+  apply = function (f) { applyBase(f); count(); };
+  btns.forEach(function (b) { b.addEventListener('click', function () {
+    var f = b.getAttribute('data-f'); apply(f);
+    try { history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f); } catch (e) {}
+    var first = [].find.call(blocks, function (bl) { return !bl.hidden; });
+    var bar = document.querySelector('.filters');
+    if (first && bar && bar.getBoundingClientRect().top < 120) first.scrollIntoView({ block: 'start' });
+  }); });
+  count();
   if (btns.length) {
     var h = (location.hash || '').replace('#', '');
     if (['combos', 'questoes', 'teoricos'].indexOf(h) > -1) apply(h);

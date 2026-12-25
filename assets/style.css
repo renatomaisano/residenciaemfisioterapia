@@ -673,3 +673,30 @@ h3{font-weight:600!important;font-size:1.22em}
 .hero-note{margin-top:12px;font-size:14px;color:#B9C5D8}
 .hero-proof-i{width:30px;height:30px;flex:none;color:var(--gold)}
 @media (max-width:640px){.hero-note{text-align:center;margin-top:10px}}
+/* ===== Auditoria (dez/2026): banners internos menores, filtros do catálogo, destaque nos cards, comparação ===== */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.banner{padding-top:52px;padding-bottom:48px}
+.banner h1{font-size:clamp(32px,3.8vw,48px)!important;margin-bottom:10px}
+.banner .lead{font-size:16.5px}
+@media (max-width:640px){.banner{padding-top:30px;padding-bottom:28px}.banner h1{font-size:30px!important}.banner .lead{font-size:15px}}
+/* filtros: uma linha só, rolagem lateral no celular, sem cobrir os títulos */
+.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin-bottom:8px;padding:12px 0}
+.filters::-webkit-scrollbar{display:none}
+.filters button{flex:none}
+.filter-count{font-size:14px;color:var(--muted);margin:0 0 28px}
+.cat-block{scroll-margin-top:160px}
+@media (max-width:640px){.filters{margin-inline:-20px;padding-inline:20px}.cat-block{scroll-margin-top:140px}}
+/* um número de destaque por card: o primeiro item da lista */
+.card .ticks li:first-child{font-weight:700;color:var(--navy)}
+/* comparação */
+.compare-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.compare{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.compare th,.compare td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.compare thead th{border-top:0;font-family:var(--serif);font-size:19px;color:var(--navy);font-weight:600}
+.compare tbody th{color:var(--muted);font-weight:600;width:22%}
+.compare-note{margin-top:18px;color:var(--muted);font-size:15px}
+.compare-note a{color:var(--navy);font-weight:600}
+.ftr-note{display:block;width:100%;margin-top:8px;font-size:12.5px;opacity:.75}
+.sec-tight{padding-top:40px}
+@media (max-width:640px){.compare{min-width:0;font-size:13.5px;table-layout:fixed}.compare th,.compare td{padding:12px 10px}.compare thead th{font-size:16px}.compare tbody th{width:26%}}
+@media (max-width:640px){.filters{margin-inline:-18px;padding-inline:18px}}
