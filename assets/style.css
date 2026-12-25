@@ -627,3 +627,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .ftr h4{text-transform:none;letter-spacing:0;font-size:14px;font-weight:700}
 /* seções brancas seguidas não acumulam espaço vazio */
 .sec:not(.sec-alt) + .sec:not(.sec-alt):not(.cta-sec){padding-top:24px}
+
+/* ===== Identidade editorial (dez/2026): títulos em Newsreader, ouro velho, cinzas azulados ===== */
+:root{--navy:#0C2240;--navy-2:#14305A;--gold:#C29A45;--gold-2:#A07A2C;--gold-ink:#7E6020;--ink:#172033;--muted:#566079;--sand:#EEF2F7;--line:#DCE2EB;--gold-soft:#F5EDD9;
+ --serif:"Newsreader",Georgia,serif}
+h1,h2,h3,.price,.counter,.step-n,.brand b{font-family:var(--serif)!important;letter-spacing:-.01em!important}
+h1,h2{font-weight:600!important}
+h3{font-weight:600!important;font-size:1.22em}
+.hero h1{font-weight:600!important;font-size:clamp(40px,4.8vw,64px)!important;line-height:1.04;letter-spacing:-.02em!important}
+.hero h1 em{color:inherit!important;font-style:italic!important;font-weight:500!important}
+.shead h2{font-size:clamp(34px,4vw,50px)!important;line-height:1.05}
+.price{font-weight:600!important;font-variant-numeric:lining-nums tabular-nums}
+.counter{font-weight:600!important;letter-spacing:-.02em!important}
+.step-n{font-weight:500!important;font-style:italic}
+.eyebrow{font-family:Inter,sans-serif;font-weight:600!important;font-size:14px!important;letter-spacing:.01em!important}
+.btn-gold{background:var(--gold)!important;box-shadow:none!important;color:#0C2240!important}
+.btn-gold:hover{background:#B38B37!important}
+.card,.feat,.guide{box-shadow:none!important;border:1px solid var(--line)!important}
+.strip{background:#0C2240!important;color:#E9DDBF!important}
+.strip *{color:#E9DDBF!important}
+
+/* ===== Botão principal em destaque e primeira tela do celular (dez/2026) ===== */
+/* destaque do CTA principal e CTA visível na 1ª tela do celular */
+.hero .btn-gold{padding:18px 32px;font-size:16.5px;background:#E0B54A!important;color:#0B1F3A!important;box-shadow:0 0 0 5px rgba(224,181,74,.20),0 14px 30px -10px rgba(224,181,74,.85)!important}
+.hero .btn-gold:hover{background:#E8C15E!important}
+.hero .btn-ghost{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+@media (max-width:640px){
+ .hero-grid{padding:18px 0 36px!important;gap:10px!important}
+ .hero-art{max-width:280px;margin-inline:auto}
+ .hero .eyebrow{font-size:13px!important;margin-bottom:10px}
+ .hero h1{font-size:33px!important;margin-bottom:12px}
+ .hero .lead{font-size:15.5px;line-height:1.5;margin-bottom:18px}
+ .hero-cta{flex-direction:column}
+ .hero-cta .btn{width:100%}
+ .hero-proof{margin-top:24px}
+}
+/* alvos de toque de pelo menos 44 px no celular */
+@media (max-width:640px){
+ .btn,.filters button,.cookie button,.guide-links a{min-height:44px}
+ .link-arrow,.link-more{min-height:44px;display:inline-flex;align-items:center}
+}
