@@ -700,3 +700,7 @@ h3{font-weight:600!important;font-size:1.22em}
 .sec-tight{padding-top:40px}
 @media (max-width:640px){.compare{min-width:0;font-size:13.5px;table-layout:fixed}.compare th,.compare td{padding:12px 10px}.compare thead th{font-size:16px}.compare tbody th{width:26%}}
 @media (max-width:640px){.filters{margin-inline:-18px;padding-inline:18px}}
+.about-side .stats{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px}
+/* faixa de instituições: separador centrado entre os nomes */
+.strip-set span{padding:10px 20px 10px 0!important;gap:20px!important;line-height:1}
+.strip-set svg{flex:none;display:block}
